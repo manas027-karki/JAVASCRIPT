@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Changer (RGB Only)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 60px;
+            transition: background-color 0.3s ease;
+        }
+
+        #btn {
+            padding: 15px 25px;
+            font-size: 20px;
+            background-color: black;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .info {
+            margin-top: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+        }
+
+        .swatch {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .codes div {
+            font-size: 18px;
+            font-family: monospace;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Color Changer (RGB Only)</h1>
+    <p>Click the button to change background color</p>
+
+    <button id="btn">Change Color</button>
+
+    <div class="info">
+        <div class="swatch" id="swatch"></div>
+
+        <div class="codes">
+            <div id="rgbText">rgb(255, 255, 255)</div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById("btn");
+        const swatch = document.getElementById("swatch");
+        const rgbText = document.getElementById("rgbText");
+
+        function rand255() {
+            return Math.floor(Math.random() * 256);
+        }
+
+        btn.addEventListener("click", function () {
+            const r = rand255();
+            const g = rand255();
+            const b = rand255();
+
+            const rgb = `rgb(${r}, ${g}, ${b})`;
+
+            document.body.style.backgroundColor = rgb;
+            swatch.style.backgroundColor = rgb;
+
+            rgbText.textContent = rgb;
+        });
+
+        // generate a color once on page load
+        btn.click();
+    </script>
+
+</body>
+</html>
